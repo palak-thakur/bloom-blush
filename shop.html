@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Blush & Bloom</title>
+  <meta name="description" content="Shop all premium beauty products at Blush & Bloom. Filter by category, price, rating and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    @media (max-width:768px){
+      .filter-sidebar{display:none;}
+      .filter-sidebar.mobile-open{display:block;position:fixed;inset:0 0 0 0;width:85vw;max-width:320px;z-index:2000;overflow-y:auto;border-radius:0 var(--radius-xl) var(--radius-xl) 0;}
+      .shop-layout{grid-template-columns:1fr;}
+    }
+    .shop-grid-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;}
+    #sort-select{padding:0.55rem 1rem;border:1.5px solid var(--color-border);border-radius:var(--radius-pill);font-size:0.85rem;font-family:var(--font-body);color:var(--color-charcoal);background:var(--color-white);cursor:pointer;}
+    .view-toggle{display:flex;gap:0.35rem;}
+    .view-btn{width:36px;height:36px;border-radius:var(--radius-sm);border:1.5px solid var(--color-border);background:white;color:var(--color-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition-fast);}
+    .view-btn.active,.view-btn:hover{border-color:var(--color-dusty-rose);color:var(--color-dusty-rose);}
+    #shop-grid.list-view{grid-template-columns:1fr!important;}
+    #shop-grid.list-view .product-card{display:grid;grid-template-columns:200px 1fr;border-radius:var(--radius-md);}
+    #shop-grid.list-view .product-card-image{aspect-ratio:auto;height:200px;}
+    .filter-group-title i{transition:transform var(--transition-fast);}
+    .filter-group.collapsed .filter-group-content{display:none;}
+    .filter-group.collapsed .filter-group-title i{transform:rotate(-90deg);}
+  </style>
+</head>
+<body>
+
+<div class="page-loader" id="page-loader">
+  <div class="loader-logo">Blush <span>&</span> Bloom</div>
+  <div class="loader-ring"></div>
+</div>
+
+<div class="scroll-progress"></div>
+
+<div class="announcement-bar">
+  🌸 <strong>FREE SHIPPING</strong> on orders above ₹999 &nbsp;·&nbsp; Code <strong>BLOOM10</strong> for 10% off
+</div>
+
+<nav class="navbar scrolled" id="main-nav">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">Blush <span>&</span> Bloom</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link active">Shop</a></li>
+      <li><a href="shop.html" class="nav-link">Categories</a></li>
+      <li><a href="shop.html?filter=new" class="nav-link">New Arrivals</a></li>
+      <li><a href="shop.html?filter=bestseller" class="nav-link">Best Sellers</a></li>
+      <li><a href="track-order.html" class="nav-link">Track Order</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-action-btn" data-search><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="wishlist.html" class="nav-action-btn" style="position:relative;">
+        <i class="fa-regular fa-heart"></i>
+        <span class="nav-cart-badge wishlist-badge" style="background:var(--color-blush);color:var(--color-rose-deep);display:none;">0</span>
+      </a>
+      <a href="cart.html" class="nav-action-btn" style="position:relative;">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="nav-cart-badge" style="display:none;">0</span>
+      </a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="navbar-logo" style="font-size:1.1rem;">Blush <span>&</span> Bloom</span>
+    <div class="mobile-close" id="mobile-close"><i class="fa-solid fa-xmark"></i></div>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="wishlist.html" class="mobile-nav-link">Wishlist ❤️ <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="cart.html" class="mobile-nav-link">Cart 🛒 <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="track-order.html" class="mobile-nav-link">Track Order <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+  </nav>
+</div>
+
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search your favourite makeup..." id="search-input" autocomplete="off">
+      <button onclick="document.getElementById('search-overlay').classList.remove('active')" style="color:var(--color-muted);font-size:1.2rem;">✕</button>
+    </div>
+    <p style="font-size:0.75rem;color:var(--color-muted);margin-bottom:0.75rem;letter-spacing:0.05em;text-transform:uppercase;font-weight:600;">Trending Searches</p>
+    <div class="search-suggestions" id="search-suggestions"></div>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">Shop Beauty</h1>
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i>
+      <span style="color:var(--color-dusty-rose);">Shop</span>
+    </nav>
+  </div>
+</div>
+
+<!-- Main Shop Content -->
+<section class="section-sm">
+  <div class="container">
+    <!-- Mobile filter toggle -->
+    <div style="display:none;" class="mobile-filter-bar" id="mobile-filter-bar">
+      <button class="btn btn-outline btn-sm" id="toggle-filters">
+        <i class="fa-solid fa-sliders"></i> Filters
+      </button>
+    </div>
+
+    <div class="shop-layout">
+      <!-- ── FILTER SIDEBAR ── -->
+      <aside class="filter-sidebar" id="filter-sidebar">
+        <div class="filter-title">
+          Filters
+          <button class="filter-clear-btn" id="clear-filters">Clear All</button>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-group" id="fg-category">
+          <div class="filter-group-title" onclick="this.parentElement.classList.toggle('collapsed')">
+            Category <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;color:var(--color-muted);"></i>
+          </div>
+          <div class="filter-group-content">
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="lipsticks"><span class="checkbox-box"></span><span>Lipsticks</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="foundations"><span class="checkbox-box"></span><span>Foundations</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="blush"><span class="checkbox-box"></span><span>Blush</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="eyeshadow"><span class="checkbox-box"></span><span>Eyeshadow</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="mascara"><span class="checkbox-box"></span><span>Mascara</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="highlighters"><span class="checkbox-box"></span><span>Highlighters</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="kajal"><span class="checkbox-box"></span><span>Kajal</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="skincare"><span class="checkbox-box"></span><span>Skincare</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="perfumes"><span class="checkbox-box"></span><span>Perfumes</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="concealers"><span class="checkbox-box"></span><span>Concealers</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="category" value="eyeliner"><span class="checkbox-box"></span><span>Eyeliner</span></label>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-group" id="fg-price">
+          <div class="filter-group-title" onclick="this.parentElement.classList.toggle('collapsed')">
+            Price Range <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;color:var(--color-muted);"></i>
+          </div>
+          <div class="filter-group-content">
+            <div class="price-range-wrap">
+              <div class="price-range-display">
+                <span>₹100</span>
+                <strong>Up to <span id="price-display">₹2,000</span></strong>
+                <span>₹2,500</span>
+              </div>
+              <input type="range" id="price-slider" min="100" max="2500" value="2000" step="50">
+            </div>
+          </div>
+        </div>
+
+        <!-- Rating -->
+        <div class="filter-group" id="fg-rating">
+          <div class="filter-group-title" onclick="this.parentElement.classList.toggle('collapsed')">
+            Rating <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;color:var(--color-muted);"></i>
+          </div>
+          <div class="filter-group-content">
+            <div class="rating-filter">
+              <div class="rating-option" data-rating="4.5"><span class="stars">★★★★★</span> <span style="font-size:0.8rem;">4.5 & up</span></div>
+              <div class="rating-option" data-rating="4"><span class="stars">★★★★☆</span> <span style="font-size:0.8rem;">4.0 & up</span></div>
+              <div class="rating-option" data-rating="3"><span class="stars">★★★☆☆</span> <span style="font-size:0.8rem;">3.0 & up</span></div>
+              <div class="rating-option" data-rating="0"><span style="font-size:0.8rem;color:var(--color-muted);">All Ratings</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finish -->
+        <div class="filter-group" id="fg-finish">
+          <div class="filter-group-title" onclick="this.parentElement.classList.toggle('collapsed')">
+            Finish <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;color:var(--color-muted);"></i>
+          </div>
+          <div class="filter-group-content">
+            <label class="filter-checkbox"><input type="checkbox" data-filter="finish" value="matte"><span class="checkbox-box"></span><span>Matte</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="finish" value="dewy"><span class="checkbox-box"></span><span>Dewy</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="finish" value="shimmer"><span class="checkbox-box"></span><span>Shimmer</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="finish" value="satin"><span class="checkbox-box"></span><span>Satin</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="finish" value="natural"><span class="checkbox-box"></span><span>Natural</span></label>
+          </div>
+        </div>
+
+        <!-- Skin Type -->
+        <div class="filter-group" id="fg-skin">
+          <div class="filter-group-title" onclick="this.parentElement.classList.toggle('collapsed')">
+            Skin Type <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;color:var(--color-muted);"></i>
+          </div>
+          <div class="filter-group-content">
+            <label class="filter-checkbox"><input type="checkbox" data-filter="skin" value="all"><span class="checkbox-box"></span><span>All Skin Types</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="skin" value="oily"><span class="checkbox-box"></span><span>Oily</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="skin" value="dry"><span class="checkbox-box"></span><span>Dry</span></label>
+            <label class="filter-checkbox"><input type="checkbox" data-filter="skin" value="combination"><span class="checkbox-box"></span><span>Combination</span></label>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="filter-group">
+          <div class="filter-group-title" onclick="this.parentElement.classList.toggle('collapsed')">
+            Availability <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;color:var(--color-muted);"></i>
+          </div>
+          <div class="filter-group-content">
+            <label class="filter-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span>In Stock</span></label>
+            <label class="filter-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span>Pre-order</span></label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── PRODUCT GRID ── -->
+      <div>
+        <div class="shop-grid-header">
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="toggle-filters" style="display:none;">
+              <i class="fa-solid fa-sliders"></i> Filters
+            </button>
+            <p style="font-size:0.85rem;color:var(--color-muted);">Showing <strong id="product-count" style="color:var(--color-charcoal);">0 products</strong></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <select id="sort-select">
+              <option value="popularity">Most Popular</option>
+              <option value="newest">Newest First</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Best Discount</option>
+            </select>
+            <div class="view-toggle">
+              <button class="view-btn active" data-view="grid" title="Grid view"><i class="fa-solid fa-grip"></i></button>
+              <button class="view-btn" data-view="list" title="List view"><i class="fa-solid fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="shop-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Blush <span>&</span> Bloom</div>
+        <p class="footer-desc">Premium beauty products crafted with care, designed for every woman who deserves to glow naturally.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <div class="footer-links">
+          <a href="shop.html" class="footer-link">All Products</a>
+          <a href="shop.html?filter=new" class="footer-link">New Arrivals</a>
+          <a href="shop.html?filter=bestseller" class="footer-link">Best Sellers</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Help</div>
+        <div class="footer-links">
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="#" class="footer-link">Returns</a>
+          <a href="#" class="footer-link">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Blush & Bloom. All rights reserved.</p>
+      <div class="footer-payments">
+        <span class="payment-chip">VISA</span><span class="payment-chip">MC</span><span class="payment-chip">UPI</span><span class="payment-chip">COD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="js/main.js"></script>
+<script src="js/shop.js"></script>
+<script>
+  // Show filter toggle on mobile
+  if(window.innerWidth <= 768) {
+    document.querySelectorAll('#toggle-filters').forEach(b => b.style.display='flex');
+  }
+  // Handle URL params for filter pre-selection
+  const params = new URLSearchParams(window.location.search);
+  if(params.get('cat')) {
+    const cat = params.get('cat');
+    const inp = document.querySelector(`input[data-filter="category"][value="${cat}"]`);
+    if(inp){ inp.checked=true; inp.dispatchEvent(new Event('change')); }
+  }
+</script>
+</body>
+</html>

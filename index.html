@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blush & Bloom — Premium Beauty & Makeup</title>
+  <meta name="description" content="Discover premium beauty products at Blush & Bloom. Shop luxury lipsticks, foundations, eyeshadow palettes, skincare, and more. Free delivery above ₹999.">
+  <meta name="keywords" content="makeup, beauty, lipstick, foundation, eyeshadow, blush, skincare, premium cosmetics">
+  <meta property="og:title" content="Blush & Bloom — Premium Beauty & Makeup">
+  <meta property="og:description" content="Glow naturally. Bloom beautifully. Discover premium beauty designed for every day luxury.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="page-loader">
+  <div class="loader-logo">Blush <span>&</span> Bloom</div>
+  <div class="loader-ring"></div>
+</div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  🌸 <strong>FREE SHIPPING</strong> on orders above ₹999 &nbsp;·&nbsp; Use code <strong>BLOOM10</strong> for 10% off &nbsp;·&nbsp; New arrivals every Friday ✨
+</div>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar transparent" id="main-nav">
+  <div class="navbar-inner">
+    <!-- Logo -->
+    <a href="index.html" class="navbar-logo">
+      Blush <span>&</span> Bloom
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="navbar-nav">
+      <li><a href="index.html"        class="nav-link active">Home</a></li>
+      <li><a href="shop.html"         class="nav-link">Shop</a></li>
+      <li><a href="shop.html#categories" class="nav-link">Categories</a></li>
+      <li><a href="shop.html?filter=new" class="nav-link">New Arrivals</a></li>
+      <li><a href="shop.html?filter=bestseller" class="nav-link">Best Sellers</a></li>
+      <li><a href="track-order.html"  class="nav-link">Track Order</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="navbar-actions">
+      <button class="nav-action-btn" data-search title="Search" id="search-trigger">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist" style="position:relative;">
+        <i class="fa-regular fa-heart"></i>
+        <span class="nav-cart-badge wishlist-badge" style="background:var(--color-blush);color:var(--color-rose-deep);display:none;">0</span>
+      </a>
+      <a href="cart.html" class="nav-action-btn" title="Cart" style="position:relative;">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="nav-cart-badge" style="display:none;">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="navbar-logo" style="font-size:1.1rem;">Blush <span>&</span> Bloom</span>
+    <div class="mobile-close" id="mobile-close"><i class="fa-solid fa-xmark"></i></div>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="shop.html" class="mobile-nav-link">Categories <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="shop.html" class="mobile-nav-link">New Arrivals <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="shop.html" class="mobile-nav-link">Best Sellers <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="wishlist.html" class="mobile-nav-link">Wishlist ❤️ <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="cart.html" class="mobile-nav-link">Cart 🛒 <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="track-order.html" class="mobile-nav-link">Track Order <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+  </nav>
+  <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--color-border);">
+    <p style="font-size:0.78rem;color:var(--color-muted);margin-bottom:0.75rem;">Need help?</p>
+    <a href="#" style="display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;color:var(--color-dusty-rose);font-weight:500;">
+      <i class="fa-solid fa-headset"></i> Contact Support
+    </a>
+  </div>
+</div>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search your favourite makeup..." id="search-input" autocomplete="off">
+      <button onclick="document.getElementById('search-overlay').classList.remove('active')" style="color:var(--color-muted);font-size:1.2rem;line-height:1;">✕</button>
+    </div>
+    <p style="font-size:0.75rem;color:var(--color-muted);margin-bottom:0.75rem;letter-spacing:0.05em;text-transform:uppercase;font-weight:600;">Trending Searches</p>
+    <div class="search-suggestions" id="search-suggestions"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+
+  <div class="hero-inner container">
+    <!-- Left: Content -->
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <i class="fa-solid fa-star" style="font-size:0.65rem;"></i>
+        New Collection 2026
+      </div>
+      <h1 class="hero-title">
+        Glow Naturally.<br>
+        <em>Bloom</em> Beautifully.
+      </h1>
+      <p class="hero-subtitle">
+        Discover premium beauty products designed to make every day feel luxurious. 
+        Crafted with love, formulated for every skin tone.
+      </p>
+      <div class="hero-cta">
+        <a href="shop.html" class="btn btn-primary">
+          <i class="fa-solid fa-bag-shopping"></i> Shop Now
+        </a>
+        <a href="shop.html" class="btn btn-outline">
+          Explore Collection <i class="fa-solid fa-arrow-right" style="font-size:0.8rem;"></i>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">50K+</div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">200+</div>
+          <div class="hero-stat-label">Products</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">4.9 ★</div>
+          <div class="hero-stat-label">Avg. Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="hero-image-wrap">
+      <img src="images/hero_flatlay.jpg" alt="Luxury makeup collection" class="hero-img-main">
+      <!-- Floating chips -->
+      <div class="hero-float-chip hero-float-chip-1">
+        <span class="chip-icon">🌸</span>
+        <div>
+          <div class="chip-label">New Arrivals</div>
+          <div class="chip-value">Rose Blush Palette</div>
+        </div>
+      </div>
+      <div class="hero-float-chip hero-float-chip-2">
+        <span class="chip-icon">✨</span>
+        <div>
+          <div class="chip-label">Best Seller</div>
+          <div class="chip-value">Velvet Matte Lipstick</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;animation:floatSlow 2s ease-in-out infinite;">
+    <span style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-muted);">Scroll</span>
+    <i class="fa-solid fa-chevron-down" style="color:var(--color-dusty-rose);font-size:0.8rem;"></i>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BRAND STRIP ═══════════════════════════ -->
+<section style="background:var(--color-white);padding:1.5rem 0;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;opacity:0.5;filter:grayscale(100%);">
+      <span style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;letter-spacing:-0.02em;">Rare Beauty</span>
+      <span style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;">Charlotte Tilbury</span>
+      <span style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;">Rhode Skin</span>
+      <span style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;">NARS</span>
+      <span style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;">Too Faced</span>
+      <span style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;">Urban Decay</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CATEGORIES ═══════════════════════════ -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal">Shop By Category</div>
+      <h2 class="section-title reveal">Everything You <em style="font-style:italic;color:var(--color-dusty-rose);">Love</em></h2>
+      <p class="section-subtitle reveal">From everyday essentials to statement looks, explore our curated beauty universe.</p>
+    </div>
+
+    <div class="categories-grid">
+      <a href="shop.html?cat=lipsticks" class="category-card reveal delay-1">
+        <div class="category-icon-wrap">💄</div>
+        <div class="category-name">Lipsticks</div>
+      </a>
+      <a href="shop.html?cat=foundations" class="category-card reveal delay-2">
+        <div class="category-icon-wrap">🫧</div>
+        <div class="category-name">Foundations</div>
+      </a>
+      <a href="shop.html?cat=concealers" class="category-card reveal delay-3">
+        <div class="category-icon-wrap">🪄</div>
+        <div class="category-name">Concealers</div>
+      </a>
+      <a href="shop.html?cat=blush" class="category-card reveal delay-1">
+        <div class="category-icon-wrap">🌸</div>
+        <div class="category-name">Blush</div>
+      </a>
+      <a href="shop.html?cat=highlighters" class="category-card reveal delay-2">
+        <div class="category-icon-wrap">✨</div>
+        <div class="category-name">Highlighters</div>
+      </a>
+      <a href="shop.html?cat=eyeshadow" class="category-card reveal delay-3">
+        <div class="category-icon-wrap">🎨</div>
+        <div class="category-name">Eyeshadow</div>
+      </a>
+      <a href="shop.html?cat=mascara" class="category-card reveal delay-1">
+        <div class="category-icon-wrap">👁️</div>
+        <div class="category-name">Mascara</div>
+      </a>
+      <a href="shop.html?cat=eyeliner" class="category-card reveal delay-2">
+        <div class="category-icon-wrap">✏️</div>
+        <div class="category-name">Eyeliner</div>
+      </a>
+      <a href="shop.html?cat=kajal" class="category-card reveal delay-3">
+        <div class="category-icon-wrap">🖊️</div>
+        <div class="category-name">Kajal</div>
+      </a>
+      <a href="shop.html?cat=compact" class="category-card reveal delay-1">
+        <div class="category-icon-wrap">💫</div>
+        <div class="category-name">Compact Powder</div>
+      </a>
+      <a href="shop.html?cat=brushes" class="category-card reveal delay-2">
+        <div class="category-icon-wrap">🖌️</div>
+        <div class="category-name">Makeup Brushes</div>
+      </a>
+      <a href="shop.html?cat=skincare" class="category-card reveal delay-3">
+        <div class="category-icon-wrap">🌿</div>
+        <div class="category-name">Skincare</div>
+      </a>
+      <a href="shop.html?cat=perfumes" class="category-card reveal delay-1">
+        <div class="category-icon-wrap">🌺</div>
+        <div class="category-name">Perfumes</div>
+      </a>
+      <a href="shop.html?cat=nailpaint" class="category-card reveal delay-2">
+        <div class="category-icon-wrap">💅</div>
+        <div class="category-name">Nail Paint</div>
+      </a>
+      <a href="shop.html?cat=accessories" class="category-card reveal delay-3">
+        <div class="category-icon-wrap">🪞</div>
+        <div class="category-name">Accessories</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FEATURED PRODUCTS ═══════════════════════════ -->
+<section class="section" id="featured" style="background:linear-gradient(180deg, var(--color-beige) 0%, var(--color-ivory) 100%);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal">Hand-Picked For You</div>
+      <h2 class="section-title reveal">Featured <em style="font-style:italic;color:var(--color-dusty-rose);">Products</em></h2>
+      <p class="section-subtitle reveal">Our most-loved beauty essentials, trusted by thousands of glowing customers.</p>
+    </div>
+    <div class="products-grid" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:3rem;" class="reveal">
+      <a href="shop.html" class="btn btn-outline">
+        View All Products <i class="fa-solid fa-arrow-right" style="font-size:0.8rem;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PROMO BANNER ═══════════════════════════ -->
+<section style="padding:4rem 0;background:var(--color-ivory);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" class="promo-grid">
+
+      <!-- Promo 1 -->
+      <div style="background:var(--gradient-pink);border-radius:var(--radius-xl);padding:2.5rem;position:relative;overflow:hidden;" class="reveal-left">
+        <div style="position:absolute;right:-20px;bottom:-20px;font-size:8rem;opacity:0.15;">💄</div>
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-rose-deep);margin-bottom:0.5rem;">Limited Offer</div>
+        <h3 style="font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--color-charcoal);margin-bottom:0.5rem;line-height:1.2;">Up to 30% Off<br>All Lipsticks</h3>
+        <p style="font-size:0.88rem;color:var(--color-light-text);margin-bottom:1.5rem;">Rich, velvety formulas that last all day. Shop the full range.</p>
+        <a href="shop.html?cat=lipsticks" class="btn btn-primary btn-sm">Shop Lipsticks</a>
+      </div>
+
+      <!-- Promo 2 -->
+      <div style="background:linear-gradient(135deg, #D8E8D0 0%, #C8D5C0 100%);border-radius:var(--radius-xl);padding:2.5rem;position:relative;overflow:hidden;" class="reveal-right">
+        <div style="position:absolute;right:-20px;bottom:-20px;font-size:8rem;opacity:0.15;">🌿</div>
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#4A7C5A;margin-bottom:0.5rem;">New Launch</div>
+        <h3 style="font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--color-charcoal);margin-bottom:0.5rem;line-height:1.2;">Glow Skincare<br>Collection</h3>
+        <p style="font-size:0.88rem;color:var(--color-light-text);margin-bottom:1.5rem;">Clean, effective skincare for a naturally luminous complexion.</p>
+        <a href="shop.html?cat=skincare" class="btn btn-sm" style="background:#4A7C5A;color:white;border-radius:var(--radius-pill);padding:0.6rem 1.4rem;display:inline-flex;align-items:center;gap:0.4rem;">Shop Skincare</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ NEW ARRIVALS CAROUSEL ═══════════════════════════ -->
+<section class="section" id="new-arrivals" style="background:var(--color-beige);">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div class="section-eyebrow reveal" style="justify-content:flex-start;">Just Arrived</div>
+        <h2 class="section-title reveal" style="margin-bottom:0;">New <em style="font-style:italic;color:var(--color-dusty-rose);">Arrivals</em></h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;" class="reveal">
+        <button class="carousel-btn" id="carousel-prev"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <button class="carousel-btn" id="carousel-next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="carousel-track"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BEST SELLERS ═══════════════════════════ -->
+<section class="section" id="best-sellers">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal">Community Favourites</div>
+      <h2 class="section-title reveal">Best <em style="font-style:italic;color:var(--color-dusty-rose);">Sellers</em></h2>
+      <p class="section-subtitle reveal">The products our community can't stop buying. See what everyone is raving about.</p>
+    </div>
+    <div class="products-grid" id="bestsellers-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FEATURES STRIP ═══════════════════════════ -->
+<section style="background:var(--color-charcoal);padding:3rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;" class="features-strip">
+      <div class="reveal delay-1">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🚚</div>
+        <div style="font-weight:600;color:white;font-size:0.9rem;margin-bottom:0.3rem;">Free Delivery</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.78rem;">On orders above ₹999</div>
+      </div>
+      <div class="reveal delay-2">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🔄</div>
+        <div style="font-weight:600;color:white;font-size:0.9rem;margin-bottom:0.3rem;">Easy Returns</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.78rem;">30-day hassle-free returns</div>
+      </div>
+      <div class="reveal delay-3">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🛡️</div>
+        <div style="font-weight:600;color:white;font-size:0.9rem;margin-bottom:0.3rem;">100% Authentic</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.78rem;">Genuine luxury products</div>
+      </div>
+      <div class="reveal delay-4">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;">💳</div>
+        <div style="font-weight:600;color:white;font-size:0.9rem;margin-bottom:0.3rem;">Secure Payments</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.78rem;">256-bit SSL encryption</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BEAUTY TIPS ═══════════════════════════ -->
+<section class="section" style="background:var(--color-beige);" id="beauty-tips">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal">Glow Guide</div>
+      <h2 class="section-title reveal">Beauty <em style="font-style:italic;color:var(--color-dusty-rose);">Tips & Tutorials</em></h2>
+      <p class="section-subtitle reveal">From dewy skin to bold eyes — expert tips to elevate your beauty game.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card reveal-left">
+        <img src="images/beauty_tips_skincare.jpg" alt="Skincare Routine" class="tip-image">
+        <div class="tip-content">
+          <span class="tip-tag">Skincare</span>
+          <div class="tip-title">5-Step Morning Skincare Routine for Glass Skin</div>
+          <div class="tip-read"><i class="fa-regular fa-clock"></i> 4 min read</div>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <img src="images/product_blush.jpg" alt="Makeup Tutorial" class="tip-image">
+        <div class="tip-content">
+          <span class="tip-tag">Makeup Tutorial</span>
+          <div class="tip-title">How to Apply Blush Like a Pro — Placement Guide</div>
+          <div class="tip-read"><i class="fa-regular fa-clock"></i> 3 min read</div>
+        </div>
+      </div>
+      <div class="tip-card reveal-right">
+        <img src="images/product_eyeshadow.jpg" alt="Eye Makeup" class="tip-image">
+        <div class="tip-content">
+          <span class="tip-tag">Eye Makeup</span>
+          <div class="tip-title">Soft Glam Eye Look Using Our Nude Palette</div>
+          <div class="tip-read"><i class="fa-regular fa-clock"></i> 5 min read</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ REVIEWS ═══════════════════════════ -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal">Real Stories</div>
+      <h2 class="section-title reveal">What Our Customers <em style="font-style:italic;color:var(--color-dusty-rose);">Say</em></h2>
+      <p class="section-subtitle reveal">Thousands of happy customers, one beautiful community.</p>
+    </div>
+    <div class="reviews-grid">
+      <!-- Review 1 -->
+      <div class="review-card reveal delay-1">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div class="stars" style="color:var(--color-gold);">★★★★★</div>
+          <span style="font-size:0.72rem;color:var(--color-muted);">Verified Purchase</span>
+        </div>
+        <div class="review-quote">"</div>
+        <div class="review-text">The Velvet Matte Lipstick is hands down the best I've ever tried. It stays on all day, doesn't dry out my lips, and the shade is absolutely gorgeous. I've already bought 3 more shades!</div>
+        <div class="reviewer">
+          <img src="images/customer1.jpg" alt="Priya S." class="reviewer-avatar">
+          <div>
+            <div class="reviewer-name">Priya S.</div>
+            <div class="reviewer-title">Mumbai · 2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card reveal delay-2">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div class="stars" style="color:var(--color-gold);">★★★★★</div>
+          <span style="font-size:0.72rem;color:var(--color-muted);">Verified Purchase</span>
+        </div>
+        <div class="review-quote">"</div>
+        <div class="review-text">The Rose Blush Palette is dreamy! The pigmentation is incredible and it blends so effortlessly. My cheeks have never looked this naturally flushed and beautiful. A must-have!</div>
+        <div class="reviewer">
+          <img src="images/customer2.jpg" alt="Aisha R." class="reviewer-avatar">
+          <div>
+            <div class="reviewer-name">Aisha R.</div>
+            <div class="reviewer-title">Delhi · 1 month ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card reveal delay-3">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div class="stars" style="color:var(--color-gold);">★★★★☆</div>
+          <span style="font-size:0.72rem;color:var(--color-muted);">Verified Purchase</span>
+        </div>
+        <div class="review-quote">"</div>
+        <div class="review-text">I ordered the Glow Foundation and it matched my skin tone perfectly. The coverage is buildable — light for everyday, full for events. Packaging is luxurious and delivery was so fast!</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:var(--gradient-rose);display:flex;align-items:center;justify-content:center;font-size:1rem;color:white;font-weight:700;width:46px;height:46px;border-radius:50%;flex-shrink:0;">S</div>
+          <div>
+            <div class="reviewer-name">Sneha M.</div>
+            <div class="reviewer-title">Bangalore · 3 weeks ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 4 -->
+      <div class="review-card reveal delay-1">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div class="stars" style="color:var(--color-gold);">★★★★★</div>
+          <span style="font-size:0.72rem;color:var(--color-muted);">Verified Purchase</span>
+        </div>
+        <div class="review-quote">"</div>
+        <div class="review-text">The Soft Glam Highlighter has completely changed my makeup routine. One swipe and I look like I'm lit from within! The gold-rose tone is so flattering on my skin. Obsessed! ✨</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,#C8D5C0,#8DB89A);display:flex;align-items:center;justify-content:center;font-size:1rem;color:white;font-weight:700;width:46px;height:46px;border-radius:50%;flex-shrink:0;">K</div>
+          <div>
+            <div class="reviewer-name">Kavya T.</div>
+            <div class="reviewer-title">Hyderabad · 5 days ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 5 -->
+      <div class="review-card reveal delay-2">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div class="stars" style="color:var(--color-gold);">★★★★★</div>
+          <span style="font-size:0.72rem;color:var(--color-muted);">Verified Purchase</span>
+        </div>
+        <div class="review-quote">"</div>
+        <div class="review-text">The Long Wear Kajal is incredible — smudge-proof, intense black and lasts through my entire day without fading. I've tried dozens of kajals and this is absolutely the best. Worth every rupee!</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,#C9B6C7,#D8A7B1);display:flex;align-items:center;justify-content:center;font-size:1rem;color:white;font-weight:700;width:46px;height:46px;border-radius:50%;flex-shrink:0;">R</div>
+          <div>
+            <div class="reviewer-name">Riya P.</div>
+            <div class="reviewer-title">Pune · 2 months ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 6 -->
+      <div class="review-card reveal delay-3">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div class="stars" style="color:var(--color-gold);">★★★★★</div>
+          <span style="font-size:0.72rem;color:var(--color-muted);">Verified Purchase</span>
+        </div>
+        <div class="review-quote">"</div>
+        <div class="review-text">Everything about Blush & Bloom is perfect — the packaging feels so premium, the products are high quality and the website makes shopping an absolute delight. My go-to beauty brand!</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,#F8D7DA,#ECC5CB);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--color-rose-deep);font-weight:700;width:46px;height:46px;border-radius:50%;flex-shrink:0;">N</div>
+          <div>
+            <div class="reviewer-name">Nandini A.</div>
+            <div class="reviewer-title">Chennai · 1 week ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;padding:2rem;background:var(--color-beige);border-radius:var(--radius-xl);" class="reveal">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--color-charcoal);">50K+</div>
+        <div style="font-size:0.82rem;color:var(--color-muted);">Happy Customers</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--color-charcoal);">4.9 ★</div>
+        <div style="font-size:0.82rem;color:var(--color-muted);">Average Rating</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--color-charcoal);">98%</div>
+        <div style="font-size:0.82rem;color:var(--color-muted);">Would Recommend</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--color-charcoal);">200+</div>
+        <div style="font-size:0.82rem;color:var(--color-muted);">Products</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ NEWSLETTER ═══════════════════════════ -->
+<section class="section" style="background:var(--color-ivory);">
+  <div class="container">
+    <div class="newsletter-section glass-card" style="border-radius:var(--radius-xl);overflow:hidden;position:relative;">
+      <img src="images/newsletter_bg.jpg" alt="" class="newsletter-bg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div class="newsletter-overlay" style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,253,251,0.94) 0%,rgba(201,182,199,0.88) 100%);"></div>
+      <div class="newsletter-inner reveal" style="position:relative;z-index:1;padding:5rem 2rem;text-align:center;">
+        <div class="section-eyebrow" style="justify-content:center;margin-bottom:0.75rem;">Stay In The Loop</div>
+        <h2 style="font-family:var(--font-heading);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--color-charcoal);margin-bottom:0.75rem;">
+          Join the <em style="color:var(--color-dusty-rose);font-style:italic;">Beauty Club</em>
+        </h2>
+        <p style="color:var(--color-light-text);max-width:420px;margin:0 auto 0.5rem;font-size:0.95rem;line-height:1.7;">
+          Get exclusive beauty tips, early access to launches, and special member-only discounts delivered to your inbox.
+        </p>
+        <p style="font-size:0.8rem;color:var(--color-dusty-rose);font-weight:500;margin-bottom:1.5rem;">🎁 Get 15% off your first order when you subscribe</p>
+        <form class="newsletter-form" style="display:flex;gap:0.75rem;max-width:480px;margin:0 auto;">
+          <input type="email" placeholder="Enter your email address..." class="newsletter-input" required style="flex:1;padding:0.9rem 1.25rem;border:1.5px solid rgba(216,167,177,0.5);border-radius:var(--radius-pill);background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);font-size:0.9rem;">
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;">
+            <i class="fa-solid fa-envelope"></i> Subscribe
+          </button>
+        </form>
+        <p style="font-size:0.75rem;color:var(--color-muted);margin-top:1rem;">No spam, ever. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">Blush <span>&</span> Bloom</div>
+        <p class="footer-desc">Premium beauty products crafted with care, designed for every woman who deserves to glow naturally and bloom beautifully.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="social-link" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-link" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Shop -->
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <div class="footer-links">
+          <a href="shop.html" class="footer-link">All Products</a>
+          <a href="shop.html?filter=new" class="footer-link">New Arrivals</a>
+          <a href="shop.html?filter=bestseller" class="footer-link">Best Sellers</a>
+          <a href="shop.html?filter=sale" class="footer-link">Sale</a>
+          <a href="shop.html?cat=skincare" class="footer-link">Skincare</a>
+          <a href="shop.html?cat=makeup" class="footer-link">Makeup</a>
+        </div>
+      </div>
+
+      <!-- Help -->
+      <div>
+        <div class="footer-col-title">Customer Care</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Contact Us</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="#" class="footer-link">Shipping Policy</a>
+          <a href="#" class="footer-link">Return Policy</a>
+          <a href="#" class="footer-link">FAQ</a>
+          <a href="#" class="footer-link">Size Guide</a>
+        </div>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#" class="footer-link">Our Story</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms & Conditions</a>
+          <a href="#" class="footer-link">Careers</a>
+          <a href="#" class="footer-link">Press</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Blush & Bloom. All rights reserved. Made with 🌸</p>
+      <div class="footer-payments">
+        <span class="payment-chip">VISA</span>
+        <span class="payment-chip">MC</span>
+        <span class="payment-chip">UPI</span>
+        <span class="payment-chip">PayTM</span>
+        <span class="payment-chip">COD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
