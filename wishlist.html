@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist — Blush & Bloom</title>
+  <meta name="description" content="Your saved beauty products on Blush & Bloom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="page-loader" id="page-loader">
+  <div class="loader-logo">Blush <span>&</span> Bloom</div>
+  <div class="loader-ring"></div>
+</div>
+<div class="scroll-progress"></div>
+
+<div class="announcement-bar">
+  🌸 <strong>FREE SHIPPING</strong> on orders above ₹999 &nbsp;·&nbsp; Code <strong>BLOOM10</strong> for 10% off
+</div>
+
+<nav class="navbar scrolled" id="main-nav">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">Blush <span>&</span> Bloom</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link">Shop</a></li>
+      <li><a href="wishlist.html" class="nav-link active">Wishlist ❤️</a></li>
+      <li><a href="cart.html" class="nav-link">Cart 🛒</a></li>
+      <li><a href="track-order.html" class="nav-link">Track Order</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-action-btn" data-search><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="wishlist.html" class="nav-action-btn" style="position:relative;">
+        <i class="fa-solid fa-heart" style="color:var(--color-dusty-rose);"></i>
+        <span class="nav-cart-badge wishlist-badge" style="background:var(--color-blush);color:var(--color-rose-deep);display:none;">0</span>
+      </a>
+      <a href="cart.html" class="nav-action-btn" style="position:relative;">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="nav-cart-badge" style="display:none;">0</span>
+      </a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="navbar-logo" style="font-size:1.1rem;">Blush <span>&</span> Bloom</span>
+    <div class="mobile-close" id="mobile-close"><i class="fa-solid fa-xmark"></i></div>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="cart.html" class="mobile-nav-link">Cart 🛒 <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+  </nav>
+</div>
+
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search your favourite makeup..." id="search-input" autocomplete="off">
+      <button onclick="document.getElementById('search-overlay').classList.remove('active')" style="color:var(--color-muted);font-size:1.2rem;">✕</button>
+    </div>
+    <div class="search-suggestions" id="search-suggestions"></div>
+  </div>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">My Wishlist ❤️</h1>
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i>
+      <span style="color:var(--color-dusty-rose);">Wishlist</span>
+    </nav>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h2 style="font-family:var(--font-heading);font-size:1.4rem;font-weight:600;margin-bottom:0.25rem;">Saved Products</h2>
+        <p style="font-size:0.85rem;color:var(--color-muted);" id="wish-count">0 items saved</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;">
+        <button id="add-all-to-cart" class="btn btn-primary btn-sm" style="display:none;">
+          <i class="fa-solid fa-bag-shopping"></i> Add All to Cart
+        </button>
+        <button id="clear-wishlist" class="btn btn-outline btn-sm" style="display:none;">
+          <i class="fa-regular fa-trash-can"></i> Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="wish-empty" style="display:none;">
+      <div class="empty-state-icon">🤍</div>
+      <h3>Your wishlist is empty</h3>
+      <p>Save your favourite products and come back to them anytime!</p>
+      <a href="shop.html" class="btn btn-primary">
+        <i class="fa-solid fa-magnifying-glass"></i> Explore Products
+      </a>
+    </div>
+
+    <!-- Wishlist Grid -->
+    <div class="wishlist-grid" id="wishlist-grid"></div>
+  </div>
+</section>
+
+<!-- You May Also Like -->
+<section class="section-sm" style="background:var(--color-beige);">
+  <div class="container">
+    <h2 style="font-family:var(--font-heading);font-size:1.5rem;font-weight:600;text-align:center;margin-bottom:2rem;">
+      You May Also <em style="color:var(--color-dusty-rose);font-style:italic;">Like</em>
+    </h2>
+    <div class="products-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Blush <span>&</span> Bloom</div>
+        <p class="footer-desc">Premium beauty designed to make every day feel luxurious.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div><div class="footer-col-title">Shop</div><div class="footer-links"><a href="shop.html" class="footer-link">All Products</a><a href="shop.html?filter=new" class="footer-link">New Arrivals</a></div></div>
+      <div><div class="footer-col-title">Help</div><div class="footer-links"><a href="track-order.html" class="footer-link">Track Order</a><a href="#" class="footer-link">Returns</a></div></div>
+      <div><div class="footer-col-title">Legal</div><div class="footer-links"><a href="#" class="footer-link">Privacy Policy</a><a href="#" class="footer-link">Terms</a></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Blush & Bloom. All rights reserved.</p>
+      <div class="footer-payments"><span class="payment-chip">VISA</span><span class="payment-chip">MC</span><span class="payment-chip">UPI</span><span class="payment-chip">COD</span></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const allProducts = [
+    { id:1, name:"Velvet Matte Lipstick",    brand:"Blush & Bloom", price:849,  original:1199, discount:29, rating:4.8, reviews:2341, image:"images/product_lipstick.jpg",     badge:"bestseller" },
+    { id:2, name:"Glow Foundation SPF 30",   brand:"Blush & Bloom", price:1299, original:1799, discount:28, rating:4.9, reviews:1876, image:"images/product_foundation.jpg",    badge:"bestseller" },
+    { id:3, name:"Rose Blush Palette",        brand:"Blush & Bloom", price:999,  original:1399, discount:29, rating:4.7, reviews:1203, image:"images/product_blush.jpg",         badge:"new"        },
+    { id:4, name:"Nude Eyeshadow Kit",        brand:"Blush & Bloom", price:1499, original:1999, discount:25, rating:4.8, reviews:987,  image:"images/product_eyeshadow.jpg",     badge:"new"        },
+    { id:5, name:"Waterproof Mascara Pro",    brand:"Blush & Bloom", price:699,  original:999,  discount:30, rating:4.6, reviews:3102, image:"images/product_mascara.jpg",       badge:"sale"       },
+    { id:6, name:"Soft Glam Highlighter",     brand:"Blush & Bloom", price:1199, original:1599, discount:25, rating:4.9, reviews:756,  image:"images/product_highlighter.jpg",   badge:"bestseller" },
+    { id:7, name:"Dewy Setting Spray",        brand:"Blush & Bloom", price:599,  original:849,  discount:29, rating:4.5, reviews:1542, image:"images/product_setting_spray.jpg", badge:"sale"       },
+    { id:8, name:"Long Wear Kajal",           brand:"Blush & Bloom", price:349,  original:499,  discount:30, rating:4.7, reviews:4203, image:"images/product_kajal.jpg",         badge:"bestseller" },
+  ];
+
+  let wishedIds = JSON.parse(localStorage.getItem('bb_wish') || '[]');
+
+  const grid      = document.getElementById('wishlist-grid');
+  const emptyEl   = document.getElementById('wish-empty');
+  const countEl   = document.getElementById('wish-count');
+  const addAllBtn = document.getElementById('add-all-to-cart');
+  const clearBtn  = document.getElementById('clear-wishlist');
+
+  function starsHTML(r) { return '★'.repeat(Math.floor(r)) + '☆'.repeat(5-Math.floor(r)); }
+  const badgeMap = { new:'badge-new', sale:'badge-sale', bestseller:'badge-bestseller' };
+  const badgeTxt = { new:'New', sale:'Sale', bestseller:'★ Best Seller' };
+
+  function renderWishlist() {
+    const items = allProducts.filter(p => wishedIds.includes(p.id));
+    countEl.textContent = `${items.length} item${items.length !== 1 ? 's' : ''} saved`;
+
+    if (items.length === 0) {
+      grid.innerHTML = '';
+      emptyEl.style.display = 'block';
+      addAllBtn.style.display = 'none';
+      clearBtn.style.display = 'none';
+      return;
+    }
+    emptyEl.style.display = 'none';
+    addAllBtn.style.display = 'flex';
+    clearBtn.style.display = 'flex';
+
+    grid.innerHTML = items.map(p => `
+      <div class="product-card reveal" data-id="${p.id}">
+        <div class="product-card-image">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          ${p.badge ? `<div class="product-card-badge"><span class="badge ${badgeMap[p.badge]}">${badgeTxt[p.badge]}</span></div>` : ''}
+          <div class="product-card-actions" style="opacity:1;transform:none;">
+            <button class="product-action-btn active-wish remove-wish-btn" data-id="${p.id}" title="Remove from Wishlist">
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-stars">
+            <span class="stars">${starsHTML(p.rating)}</span>
+            <span class="review-count">(${p.reviews.toLocaleString()})</span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="product-price">₹${p.price.toLocaleString()}</span>
+              <span class="product-price-original">₹${p.original.toLocaleString()}</span>
+            </div>
+            <span class="product-discount">${p.discount}% off</span>
+          </div>
+          <button class="product-add-cart add-wish-cart" data-id="${p.id}">
+            <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+          </button>
+        </div>
+      </div>`).join('');
+
+    // Bind events
+    grid.querySelectorAll('.remove-wish-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.id);
+        wishedIds = wishedIds.filter(x => x !== id);
+        localStorage.setItem('bb_wish', JSON.stringify(wishedIds));
+        renderWishlist();
+        showToast('<i class="fa-regular fa-heart"></i> <span>Removed from wishlist</span>');
+        updateBadges();
+      });
+    });
+    grid.querySelectorAll('.add-wish-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.id);
+        const product = allProducts.find(p => p.id === id);
+        if (!product) return;
+        let cart = JSON.parse(localStorage.getItem('bb_cart') || '[]');
+        const ex = cart.find(i => i.id === id);
+        if (ex) ex.qty++; else cart.push({...product, qty:1});
+        localStorage.setItem('bb_cart', JSON.stringify(cart));
+        updateBadges();
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Added!';
+        btn.classList.add('added');
+        showToast(`<i class="fa-solid fa-bag-shopping"></i> <span><strong>${product.name}</strong> added!</span>`, 'success');
+        setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Add to Bag'; btn.classList.remove('added'); }, 1500);
+      });
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    grid.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  addAllBtn?.addEventListener('click', () => {
+    let cart = JSON.parse(localStorage.getItem('bb_cart') || '[]');
+    const items = allProducts.filter(p => wishedIds.includes(p.id));
+    items.forEach(p => { const ex = cart.find(i => i.id === p.id); if(ex) ex.qty++; else cart.push({...p, qty:1}); });
+    localStorage.setItem('bb_cart', JSON.stringify(cart));
+    updateBadges();
+    showToast(`<i class="fa-solid fa-bag-shopping"></i> <span>${items.length} items added to cart!</span>`, 'success');
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    wishedIds = [];
+    localStorage.setItem('bb_wish', JSON.stringify([]));
+    renderWishlist();
+    updateBadges();
+    showToast('<i class="fa-regular fa-trash-can"></i> <span>Wishlist cleared</span>');
+  });
+
+  function updateBadges() {
+    const cart = JSON.parse(localStorage.getItem('bb_cart') || '[]');
+    const count = cart.reduce((s,i)=>s+i.qty, 0);
+    document.querySelectorAll('.nav-cart-badge').forEach(el => { el.textContent = count; el.style.display = count>0?'flex':'none'; });
+    const wl = JSON.parse(localStorage.getItem('bb_wish') || '[]');
+    document.querySelectorAll('.wishlist-badge').forEach(el => { el.textContent = wl.length; el.style.display = wl.length>0?'flex':'none'; });
+  }
+
+  function showToast(html, type='') {
+    let c = document.querySelector('.toast-container');
+    if (!c) { c = document.createElement('div'); c.className='toast-container'; document.body.appendChild(c); }
+    const t = document.createElement('div'); t.className=`toast ${type}`; t.innerHTML=html; c.appendChild(t);
+    setTimeout(()=>{ t.style.cssText+='opacity:0;transform:translateX(60px);transition:all 0.3s;'; setTimeout(()=>t.remove(),350); }, 3000);
+  }
+
+  renderWishlist();
+  updateBadges();
+});
+</script>
+</body>
+</html>

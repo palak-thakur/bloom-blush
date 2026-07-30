@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Blush & Bloom</title>
+  <meta name="description" content="Secure checkout at Blush & Bloom. Multiple payment options available.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .card-input-wrap { position:relative; }
+    .card-input-icon { position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--color-muted);font-size:1.1rem; }
+  </style>
+</head>
+<body>
+
+<div class="page-loader" id="page-loader">
+  <div class="loader-logo">Blush <span>&</span> Bloom</div>
+  <div class="loader-ring"></div>
+</div>
+<div class="scroll-progress"></div>
+
+<nav class="navbar scrolled" id="main-nav">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">Blush <span>&</span> Bloom</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link">Shop</a></li>
+      <li><a href="cart.html" class="nav-link">Cart</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="cart.html" class="nav-action-btn" style="position:relative;">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="nav-cart-badge" style="display:none;">0</span>
+      </a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="navbar-logo" style="font-size:1.1rem;">Blush <span>&</span> Bloom</span>
+    <div class="mobile-close" id="mobile-close"><i class="fa-solid fa-xmark"></i></div>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+    <a href="cart.html" class="mobile-nav-link">Cart 🛒 <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;color:var(--color-muted);"></i></a>
+  </nav>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">Secure Checkout</h1>
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i>
+      <a href="cart.html">Cart</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i>
+      <span style="color:var(--color-dusty-rose);">Checkout</span>
+    </nav>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <!-- Steps -->
+    <div class="checkout-steps" style="margin-bottom:2.5rem;max-width:500px;">
+      <div class="checkout-step done">
+        <div class="step-num"><i class="fa-solid fa-check" style="font-size:0.65rem;"></i></div>
+        <span>Cart</span>
+        <div class="step-line"></div>
+      </div>
+      <div class="checkout-step active">
+        <div class="step-num">2</div>
+        <span>Shipping</span>
+        <div class="step-line"></div>
+      </div>
+      <div class="checkout-step">
+        <div class="step-num">3</div>
+        <span>Payment</span>
+        <div class="step-line"></div>
+      </div>
+      <div class="checkout-step">
+        <div class="step-num">4</div>
+        <span>Confirm</span>
+      </div>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- LEFT: Forms -->
+      <div>
+        <!-- Shipping Details -->
+        <div class="form-section reveal">
+          <div class="form-section-title">
+            <i class="fa-solid fa-location-dot" style="color:var(--color-dusty-rose);margin-right:0.5rem;"></i>
+            Shipping Details
+          </div>
+          <form id="shipping-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">First Name *</label>
+                <input type="text" class="form-input" placeholder="e.g. Priya" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name *</label>
+                <input type="text" class="form-input" placeholder="e.g. Sharma" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input type="email" class="form-input" placeholder="priya@example.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mobile Number *</label>
+                <input type="tel" class="form-input" placeholder="+91 98765 43210" required>
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label">Address Line 1 *</label>
+                <input type="text" class="form-input" placeholder="House / Flat No., Building Name" required>
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label">Address Line 2</label>
+                <input type="text" class="form-input" placeholder="Street, Area, Landmark">
+              </div>
+              <div class="form-group">
+                <label class="form-label">City *</label>
+                <input type="text" class="form-input" placeholder="e.g. Mumbai" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">State *</label>
+                <select class="form-input" required>
+                  <option value="" disabled selected>Select State</option>
+                  <option>Maharashtra</option>
+                  <option>Delhi</option>
+                  <option>Karnataka</option>
+                  <option>Tamil Nadu</option>
+                  <option>Telangana</option>
+                  <option>Gujarat</option>
+                  <option>Rajasthan</option>
+                  <option>West Bengal</option>
+                  <option>Uttar Pradesh</option>
+                  <option>Pune</option>
+                  <option>Hyderabad</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">PIN Code *</label>
+                <input type="text" class="form-input" placeholder="e.g. 400001" maxlength="6" pattern="[0-9]{6}" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Country</label>
+                <input type="text" class="form-input" value="India" readonly style="background:var(--color-beige);">
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Billing Address -->
+        <div class="form-section reveal">
+          <div class="form-section-title">
+            <i class="fa-solid fa-file-invoice" style="color:var(--color-dusty-rose);margin-right:0.5rem;"></i>
+            Billing Address
+          </div>
+          <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.88rem;margin-bottom:1rem;" id="same-address-label">
+            <input type="checkbox" id="same-address" checked style="accent-color:var(--color-dusty-rose);width:16px;height:16px;">
+            Same as shipping address
+          </label>
+          <div id="billing-form" style="display:none;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" placeholder="As per bank records">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Company (Optional)</label>
+                <input type="text" class="form-input" placeholder="Company name">
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label">GST Number (Optional)</label>
+                <input type="text" class="form-input" placeholder="22AAAAA0000A1Z5">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coupon on Checkout -->
+        <div class="form-section reveal">
+          <div class="form-section-title">
+            <i class="fa-solid fa-tag" style="color:var(--color-dusty-rose);margin-right:0.5rem;"></i>
+            Promo Code
+          </div>
+          <div class="coupon-wrap">
+            <input type="text" class="coupon-input" id="checkout-coupon" placeholder="Enter promo code (try BLOOM10)">
+            <button class="btn btn-outline btn-sm" id="apply-checkout-coupon">Apply</button>
+          </div>
+          <p id="checkout-coupon-msg" style="font-size:0.8rem;min-height:1.2em;margin-top:0.25rem;"></p>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="form-section reveal">
+          <div class="form-section-title">
+            <i class="fa-solid fa-credit-card" style="color:var(--color-dusty-rose);margin-right:0.5rem;"></i>
+            Payment Method
+          </div>
+          <div class="payment-options">
+            <!-- Credit / Debit Card -->
+            <div class="payment-option selected" data-payment="card" id="pay-card">
+              <div class="payment-radio"><div></div></div>
+              <div class="payment-icon">💳</div>
+              <div>
+                <div class="payment-label">Credit / Debit Card</div>
+                <div class="payment-sub">Visa, Mastercard, RuPay</div>
+              </div>
+            </div>
+            <div id="card-details" style="padding:1.25rem;background:var(--color-beige);border-radius:var(--radius-md);margin-top:-0.5rem;display:block;">
+              <div class="form-grid">
+                <div class="form-group span-2">
+                  <label class="form-label">Card Number</label>
+                  <div class="card-input-wrap">
+                    <input type="text" class="form-input" placeholder="1234  5678  9012  3456" maxlength="19" id="card-number">
+                    <i class="fa-brands fa-cc-visa card-input-icon"></i>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Expiry Date</label>
+                  <input type="text" class="form-input" placeholder="MM / YY" maxlength="7" id="card-expiry">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVV</label>
+                  <div class="card-input-wrap">
+                    <input type="password" class="form-input" placeholder="●●●" maxlength="4" id="card-cvv">
+                    <i class="fa-solid fa-lock card-input-icon" style="font-size:0.9rem;"></i>
+                  </div>
+                </div>
+                <div class="form-group span-2">
+                  <label class="form-label">Cardholder Name</label>
+                  <input type="text" class="form-input" placeholder="As printed on card">
+                </div>
+              </div>
+            </div>
+
+            <!-- UPI -->
+            <div class="payment-option" data-payment="upi" id="pay-upi">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">📱</div>
+              <div>
+                <div class="payment-label">UPI</div>
+                <div class="payment-sub">GPay, PhonePe, Paytm, BHIM</div>
+              </div>
+            </div>
+            <div id="upi-details" style="display:none;padding:1.25rem;background:var(--color-beige);border-radius:var(--radius-md);margin-top:-0.5rem;">
+              <div class="form-group">
+                <label class="form-label">UPI ID</label>
+                <input type="text" class="form-input" placeholder="yourname@upi">
+              </div>
+            </div>
+
+            <!-- Net Banking -->
+            <div class="payment-option" data-payment="netbanking" id="pay-netbanking">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">🏦</div>
+              <div>
+                <div class="payment-label">Net Banking</div>
+                <div class="payment-sub">All major Indian banks</div>
+              </div>
+            </div>
+            <div id="netbanking-details" style="display:none;padding:1.25rem;background:var(--color-beige);border-radius:var(--radius-md);margin-top:-0.5rem;">
+              <div class="form-group">
+                <label class="form-label">Select Bank</label>
+                <select class="form-input">
+                  <option>State Bank of India</option>
+                  <option>HDFC Bank</option>
+                  <option>ICICI Bank</option>
+                  <option>Axis Bank</option>
+                  <option>Kotak Mahindra Bank</option>
+                  <option>Bank of Baroda</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Wallets -->
+            <div class="payment-option" data-payment="wallet" id="pay-wallet">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">👛</div>
+              <div>
+                <div class="payment-label">Wallets</div>
+                <div class="payment-sub">Paytm, PhonePe, Amazon Pay</div>
+              </div>
+            </div>
+
+            <!-- COD -->
+            <div class="payment-option" data-payment="cod" id="pay-cod">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">💵</div>
+              <div>
+                <div class="payment-label">Cash on Delivery</div>
+                <div class="payment-sub">Pay when your order arrives</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="trust-badges">
+            <div class="trust-badge"><i class="fa-solid fa-shield-halved"></i> SSL Secured</div>
+            <div class="trust-badge"><i class="fa-solid fa-lock"></i> 256-bit Encryption</div>
+            <div class="trust-badge"><i class="fa-solid fa-rotate-left"></i> Easy Returns</div>
+            <div class="trust-badge"><i class="fa-solid fa-check-circle"></i> 100% Authentic</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <div>
+        <div class="order-summary" style="position:sticky;top:90px;">
+          <div class="order-summary-title">Order Summary</div>
+
+          <!-- Items preview -->
+          <div id="checkout-items" style="margin-bottom:1.25rem;">
+            <p style="font-size:0.85rem;color:var(--color-muted);text-align:center;padding:1rem;">Loading cart...</p>
+          </div>
+
+          <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">₹0</span></div>
+          <div class="summary-row savings"><span>Savings</span><span id="co-savings">₹0</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="co-shipping">₹99</span></div>
+          <div class="summary-row"><span>Tax (18% GST)</span><span id="co-tax">₹0</span></div>
+          <div class="summary-row total"><span>Grand Total</span><span id="co-total">₹0</span></div>
+
+          <button id="place-order-btn" class="btn btn-primary" style="width:100%;margin-top:1.5rem;justify-content:center;padding:1rem;font-size:0.95rem;">
+            <i class="fa-solid fa-lock"></i> Place Order Securely
+          </button>
+
+          <p style="font-size:0.75rem;color:var(--color-muted);text-align:center;margin-top:0.75rem;">
+            By placing your order you agree to our <a href="#" style="color:var(--color-dusty-rose);">Terms of Service</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <p class="footer-copy">© 2026 Blush & Bloom. All rights reserved. Made with 🌸</p>
+      <div class="footer-payments"><span class="payment-chip">VISA</span><span class="payment-chip">MC</span><span class="payment-chip">UPI</span><span class="payment-chip">COD</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* Populate order summary */
+  const cart = JSON.parse(localStorage.getItem('bb_cart') || '[]');
+  const itemsEl = document.getElementById('checkout-items');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<p style="font-size:0.85rem;color:var(--color-muted);text-align:center;">Your cart is empty. <a href="shop.html" style="color:var(--color-dusty-rose);">Shop now</a></p>';
+  } else {
+    itemsEl.innerHTML = cart.map(i => `
+      <div style="display:flex;gap:0.75rem;align-items:center;padding:0.75rem 0;border-bottom:1px solid var(--color-border);">
+        <img src="${i.image}" alt="${i.name}" style="width:54px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.82rem;font-weight:600;color:var(--color-charcoal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i.name}</div>
+          <div style="font-size:0.75rem;color:var(--color-muted);">Qty: ${i.qty}</div>
+        </div>
+        <div style="font-weight:600;font-size:0.88rem;white-space:nowrap;">₹${(i.price*i.qty).toLocaleString()}</div>
+      </div>`).join('') + `<div style="margin-top:0.75rem;"></div>`;
+  }
+
+  const subtotal = cart.reduce((s,i) => s + i.price*i.qty, 0);
+  const origTotal = cart.reduce((s,i) => s + i.original*i.qty, 0);
+  const savings = origTotal - subtotal;
+  const shipping = subtotal >= 999 ? 0 : 99;
+  const tax = Math.round(subtotal * 0.02);
+  const total = subtotal + shipping + tax;
+  const fmt = n => `₹${n.toLocaleString()}`;
+
+  document.getElementById('co-subtotal').textContent = fmt(subtotal);
+  document.getElementById('co-savings').textContent  = `−${fmt(savings)}`;
+  document.getElementById('co-shipping').textContent = shipping === 0 ? 'FREE 🎉' : fmt(shipping);
+  document.getElementById('co-tax').textContent      = fmt(tax);
+  document.getElementById('co-total').textContent    = fmt(total);
+
+  /* Same address toggle */
+  document.getElementById('same-address')?.addEventListener('change', e => {
+    document.getElementById('billing-form').style.display = e.target.checked ? 'none' : 'block';
+  });
+
+  /* Payment method selection */
+  const payDetails = { card:'card-details', upi:'upi-details', netbanking:'netbanking-details' };
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.payment-option').forEach(o => {
+        o.classList.remove('selected');
+        o.querySelector('.payment-radio').innerHTML = '';
+      });
+      Object.values(payDetails).forEach(id => { const el = document.getElementById(id); if(el) el.style.display='none'; });
+      opt.classList.add('selected');
+      opt.querySelector('.payment-radio').innerHTML = '';
+      opt.querySelector('.payment-radio').style.cssText = 'border-color:var(--color-dusty-rose);';
+      const inner = document.createElement('div');
+      inner.style.cssText = 'width:8px;height:8px;border-radius:50%;background:var(--color-dusty-rose);';
+      opt.querySelector('.payment-radio').appendChild(inner);
+      const pid = opt.dataset.payment;
+      if (payDetails[pid]) document.getElementById(payDetails[pid]).style.display='block';
+    });
+  });
+
+  /* Card number formatting */
+  document.getElementById('card-number')?.addEventListener('input', e => {
+    let val = e.target.value.replace(/\D/g,'').slice(0,16);
+    e.target.value = val.replace(/(.{4})/g,'$1  ').trim();
+  });
+  document.getElementById('card-expiry')?.addEventListener('input', e => {
+    let val = e.target.value.replace(/\D/g,'');
+    if(val.length>2) val = val.slice(0,2)+' / '+val.slice(2,4);
+    e.target.value = val;
+  });
+
+  /* Place order */
+  document.getElementById('place-order-btn')?.addEventListener('click', () => {
+    const btn = document.getElementById('place-order-btn');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+    btn.disabled = true;
+    setTimeout(() => {
+      localStorage.removeItem('bb_cart');
+      // Show success
+      document.querySelector('.checkout-layout').innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;">
+          <div style="font-size:4rem;margin-bottom:1.5rem;animation:floatSlow 3s ease-in-out infinite;">🌸</div>
+          <h2 style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--color-charcoal);margin-bottom:0.75rem;">Order Placed Successfully!</h2>
+          <p style="color:var(--color-light-text);margin-bottom:0.5rem;">Thank you for shopping with Blush & Bloom.</p>
+          <p style="color:var(--color-muted);font-size:0.88rem;margin-bottom:2rem;">Order ID: <strong style="color:var(--color-dusty-rose);">#BB2026${Math.floor(Math.random()*90000+10000)}</strong> · Estimated delivery: 3–5 business days</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="track-order.html" class="btn btn-primary"><i class="fa-solid fa-truck"></i> Track Order</a>
+            <a href="shop.html" class="btn btn-outline">Continue Shopping</a>
+          </div>
+        </div>`;
+    }, 2000);
+  });
+
+  /* Update nav badges */
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  document.querySelectorAll('.nav-cart-badge').forEach(el => { el.textContent=count; el.style.display=count>0?'flex':'none'; });
+});
+</script>
+</body>
+</html>
